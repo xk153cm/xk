@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Spain Summer Trip · Málaga & Nerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF5E8;
+    --cream-deep:#F3E7CE;
+    --ink:#2B2118;
+    --ink-soft:#6b5c4c;
+    --red:#C60B1E;
+    --red-soft:#e2495a;
+    --gold:#EFB300;
+    --gold-soft:#ffd45e;
+    --terracotta:#C1592C;
+    --teal:#166F68;
+    --teal-soft:#d6ece9;
+    --line:#e7d9bd;
+    --shadow: 0 8px 24px rgba(43,33,24,0.10);
+    --shadow-lg: 0 16px 40px rgba(43,33,24,0.16);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Zen Maru Gothic', sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, #fff8ea 0%, transparent 45%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{ font-family:'Fraunces', serif; }
+
+  /* ===== App shell ===== */
+  .app{
+    max-width:480px;
+    margin:0 auto;
+    min-height:100vh;
+    position:relative;
+    padding-bottom:104px;
+    background:var(--cream);
+    box-shadow:0 0 60px rgba(0,0,0,0.06);
+    overflow-x:hidden;
+  }
+
+  /* ===== Azulejo tile pattern (signature motif) ===== */
+  .azulejo-strip{
+    height:14px;
+    width:100%;
+    background-image: repeating-linear-gradient(45deg, var(--red) 0 6px, var(--gold) 6px 12px, var(--teal) 12px 18px, var(--cream) 18px 24px);
+    opacity:0.9;
+  }
+  svg.tile-defs{position:absolute;width:0;height:0;}
+
+  /* ===== Header ===== */
+  header.hero{
+    position:relative;
+    padding:22px 20px 26px;
+    border-radius:0 0 32px 32px;
+    background:
+      linear-gradient(160deg, var(--terracotta) 0%, var(--red) 55%, #9c0c1c 100%);
+    color:#fff;
+    overflow:hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='none' stroke='rgba(255,255,255,0.14)' stroke-width='2'><circle cx='60' cy='60' r='40'/><path d='M60 20 L60 100 M20 60 L100 60'/><path d='M32 32 L88 88 M88 32 L32 88'/></g></svg>");
+    background-size:120px 120px;
+    opacity:0.5;
+  }
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;position:relative;z-index:2;}
+  .hero-title{font-weight:900;font-size:22px;letter-spacing:0.5px;line-height:1.3;}
+  .hero-sub{margin-top:4px;font-size:12.5px;opacity:0.92;display:flex;align-items:center;gap:6px;}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    background:rgba(255,255,255,0.18);
+    border:1px solid rgba(255,255,255,0.35);
+    padding:3px 10px 3px 8px;border-radius:999px;font-size:11px;font-weight:700;
+    backdrop-filter:blur(4px);
+  }
+  .flag-dot{width:14px;height:10px;border-radius:2px;overflow:hidden;display:inline-block;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,0.15) inset;}
+  .flag-dot::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--red) 0 25%, var(--gold) 25% 75%, var(--red) 75% 100%);}
+
+  .icon-btn{
+    width:38px;height:38px;border-radius:50%;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.3);
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:17px;cursor:pointer;
+    transition:transform .15s ease, background .15s ease;
+    backdrop-filter:blur(4px);
+  }
+  .icon-btn:active{transform:scale(0.88);background:rgba(255,255,255,0.3);}
+
+  .hero-meta{
+    position:relative;z-index:2;
+    margin-top:16px;
+    display:flex; gap:10px;
+  }
+  .meta-chip{
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.28);
+    border-radius:14px;
+    padding:8px 12px;
+    font-size:12px;
+    flex:1;
+    backdrop-filter:blur(4px);
+  }
+  .meta-chip b{display:block;font-family:'Fraunces',serif;font-size:16px;font-weight:600;margin-top:1px;}
+
+  /* ===== Search overlay ===== */
+  .search-overlay{
+    position:fixed; inset:0; z-index:60;
+    background:rgba(43,33,24,0.42);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding-top:18px;
+    backdrop-filter:blur(2px);
+  }
+  .search-overlay.open{display:flex;}
+  .search-box{
+    width:calc(100% - 40px); max-width:440px;
+    background:#fff; border-radius:20px; box-shadow:var(--shadow-lg);
+    padding:14px; animation:slideDown .22s ease;
+  }
+  @keyframes slideDown{from{transform:translateY(-14px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+  .search-input-row{display:flex;align-items:center;gap:8px;background:var(--cream-deep);border-radius:14px;padding:10px 12px;}
+  .search-input-row input{flex:1;border:none;background:transparent;outline:none;font-family:inherit;font-size:14.5px;color:var(--ink);}
+  .search-close{font-size:13px;color:var(--ink-soft);font-weight:700;cursor:pointer;padding:6px 4px;}
+  .search-results{margin-top:10px;max-height:55vh;overflow-y:auto;}
+  .search-hit{
+    padding:10px 8px;border-bottom:1px solid var(--line);cursor:pointer;
+    display:flex;gap:10px;align-items:center;
+  }
+  .search-hit:last-child{border-bottom:none;}
+  .search-hit .tag-cat{flex-shrink:0;}
+  .search-hit-text b{display:block;font-size:13.5px;}
+  .search-hit-text span{font-size:11.5px;color:var(--ink-soft);}
+  .search-empty{padding:18px 6px;text-align:center;color:var(--ink-soft);font-size:13px;}
+
+  /* ===== Tabs (page-level content switch) ===== */
+  main{padding:16px 16px 8px;}
+  .page{display:none;animation:fadeUp .25s ease;}
+  .page.active{display:block;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  /* Day switcher */
+  .day-switcher{display:flex;gap:8px;margin:14px 0 16px;overflow-x:auto;padding-bottom:2px;}
+  .day-pill{
+    flex-shrink:0;
+    padding:9px 16px;border-radius:16px;
+    background:#fff;border:1.5px solid var(--line);
+    font-size:13px;font-weight:700;color:var(--ink-soft);
+    cursor:pointer; transition:all .15s ease;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    min-width:76px;
+  }
+  .day-pill .d-num{font-family:'Fraunces',serif;font-size:17px;font-weight:600;}
+  .day-pill.active{
+    background:linear-gradient(135deg, var(--terracotta), var(--red));
+    border-color:transparent; color:#fff;
+    box-shadow:var(--shadow);
+  }
+  .day-pill:active{transform:scale(0.95);}
+
+  .day-heading{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .day-heading h2{font-size:17px;margin:0;font-weight:700;}
+  .day-heading .loc{
+    font-size:12px;color:#fff;background:var(--teal);
+    padding:5px 11px;border-radius:12px;font-weight:700;
+    display:flex;align-items:center;gap:4px;
+  }
+
+  /* ===== Spot card ===== */
+  .spot-card{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(43,33,24,0.05);
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .spot-card:active{transform:scale(0.985);}
+  .spot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;}
+  .tag-cat{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:700;padding:5px 10px;border-radius:10px;
+    color:#fff; white-space:nowrap;
+  }
+  .cat-Food{background:var(--red);}
+  .cat-Activity{background:var(--teal);}
+  .cat-Shopping{background:#C98A00;}
+  .cat-Sight{background:var(--terracotta);}
+  .cat-Hotel{background:#5B4B8A;}
+  .cat-Transport{background:#4B6079;}
+
+  .spot-time{font-size:11px;color:var(--ink-soft);font-weight:700;}
+  .spot-name{font-size:16px;font-weight:700;margin:10px 0 5px;line-height:1.35;}
+  .spot-desc{font-size:13px;color:#584a3b;line-height:1.6;margin:0 0 10px;}
+
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+  .badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;}
+  .badge-eat{background:#FDE3E3;color:var(--red);}
+  .badge-buy{background:#FFF1CB;color:#9c6f00;}
+  .badge-photo{background:var(--teal-soft);color:var(--teal);}
+
+  .info-box{
+    background:var(--cream-deep);
+    border-radius:14px;
+    padding:10px 12px;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    display:flex;gap:10px;
+    margin-bottom:12px;
+    line-height:1.5;
+  }
+  .info-box b{color:var(--ink);}
+  .info-box .ii{font-size:15px;flex-shrink:0;}
+
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .btn{
+    flex:1;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    font-size:12.5px;font-weight:700;
+    padding:10px 8px;border-radius:13px;
+    border:none;cursor:pointer;text-decoration:none;
+    transition:transform .12s ease;
+  }
+  .btn:active{transform:scale(0.94);}
+  .btn-map{background:var(--ink);color:#fff;}
+  .btn-photo{background:#fff;border:1.5px solid var(--line);color:var(--ink);}
+  .btn-parking{background:transparent;border:1.5px dashed var(--line);color:var(--ink-soft);flex:none;padding:8px 10px;font-size:11px;}
+
+  .photo-strip{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+  .photo-thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;box-shadow:var(--shadow);}
+
+  /* ===== Guide page ===== */
+  .guide-card{
+    background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;
+    box-shadow:var(--shadow); border-left:5px solid var(--gold);
+  }
+  .guide-card h3{margin:0 0 6px;font-size:15px;display:flex;align-items:center;gap:8px;}
+  .guide-card p{margin:0;font-size:13px;color:#584a3b;line-height:1.65;}
+  .guide-card ul{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#584a3b;line-height:1.7;}
+
+  /* ===== Weather page ===== */
+  .wx-card{
+    background:linear-gradient(135deg,#1B7A72,#0f4f4a);
+    color:#fff;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow-lg);
+  }
+  .wx-city{font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;}
+  .wx-now{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px;}
+  .wx-now .t{font-family:'Fraunces',serif;font-size:40px;font-weight:600;}
+  .wx-desc{font-size:12px;opacity:0.85;}
+  .wx-days{display:flex;gap:8px;margin-top:14px;overflow-x:auto;}
+  .wx-day{
+    background:rgba(255,255,255,0.14);border-radius:12px;padding:8px 10px;text-align:center;
+    min-width:56px;font-size:11px;flex-shrink:0;
+  }
+  .wx-day b{display:block;font-family:'Fraunces',serif;font-size:15px;margin-top:2px;}
+  .wx-note{font-size:11px;color:var(--ink-soft);text-align:center;margin-top:4px;padding:0 8px;}
+  .wx-loading{text-align:center;padding:30px 0;color:var(--ink-soft);font-size:13px;}
+
+  /* ===== Bottom floating nav ===== */
+  nav.tabbar{
+    position:fixed; left:50%; transform:translateX(-50%);
+    bottom:14px; z-index:50;
+    width:calc(100% - 32px); max-width:448px;
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:blur(14px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.6);
+    border-radius:22px;
+    box-shadow:0 10px 34px rgba(43,33,24,0.22);
+    display:flex; padding:6px;
+  }
+  .tab-item{
+    flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+    padding:9px 0 8px; border-radius:16px; cursor:pointer;
+    color:var(--ink-soft); position:relative; transition:color .15s ease;
+  }
+  .tab-item .ic{font-size:19px;}
+  .tab-item .lb{font-size:10.5px;font-weight:700;}
+  .tab-item.active{color:var(--red);}
+  .tab-item.active::before{
+    content:"";position:absolute;inset:0;background:var(--gold-soft);opacity:0.28;border-radius:16px;z-index:-1;
+  }
+  .tab-item:active{transform:scale(0.92);}
+
+  ::-webkit-scrollbar{display:none;}
+
+  /* Ensure every interactive control shows a pointer cursor and is reachable
+     by mouse, touch, and keyboard on any device — purely functional, no visual change */
+  .icon-btn, .day-pill, .tab-item, .spot-card, .btn, .btn-photo, .search-close,
+  .search-hit, label.btn-photo, input[type="file"]{ cursor:pointer; }
+  .btn-photo input[type="file"]{ cursor:pointer; }
+  a.btn{ -webkit-user-select:none; user-select:none; }
+  .icon-btn, .day-pill, .tab-item, .search-close, .search-hit{ touch-action:manipulation; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-title">Spain Summer Trip</div>
+        <div class="hero-sub">
+          <span class="hero-badge"><span class="flag-dot"></span>Málaga · Costa del Sol</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <div class="icon-btn" onclick="openSearch()">🔍</div>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-chip">Duration<b>2 Days</b></div>
+      <div class="meta-chip">Departs<b>Jul 19 (Sun)</b></div>
+      <div class="meta-chip">Returns<b>Jul 20 (Mon)</b></div>
+    </div>
+  </header>
+  <div class="azulejo-strip"></div>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <div class="search-input-row">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="Search spots, food, keywords…" oninput="doSearch()" />
+        <span class="search-close" onclick="closeSearch()">Close</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ================= ITINERARY PAGE ================= -->
+    <section class="page active" id="page-itinerary">
+      <div class="day-switcher" id="daySwitcher"></div>
+      <div class="day-heading">
+        <h2 id="dayHeadingTitle">Day 1</h2>
+        <div class="loc" id="dayHeadingLoc">📍 Malaga</div>
+      </div>
+      <div id="spotList"></div>
+    </section>
+
+    <!-- ================= GUIDE PAGE ================= -->
+    <section class="page" id="page-guide">
+      <div class="guide-card">
+        <h3>🚌 Getting Around</h3>
+        <p>Buses (ALSA) and Uber/Cabify are the easiest way between Málaga, Nerja, and Frigiliana. Summer schedules run more frequently — check the last return bus time in advance.</p>
+      </div>
+      <div class="guide-card">
+        <h3>☀️ Sun & Heat</h3>
+        <ul>
+          <li>Southern Spain's July sun is intense — try to limit outdoor walking between 1–5 PM</li>
+          <li>Carry a water bottle and stay hydrated; SPF 50 sunscreen is recommended</li>
+          <li>The white villages have hilly cobblestone streets — wear comfortable, non-slip shoes</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>💶 Money & Tipping</h3>
+        <p>Spain uses the Euro, and most shops and transit accept cards. Tipping isn't mandatory at restaurants — leaving 5–10% in cash if you're happy with the service is a nice gesture.</p>
+      </div>
+      <div class="guide-card">
+        <h3>🗣️ Handy Spanish Phrases</h3>
+        <ul>
+          <li>Hola / Gracias — Hello / Thank you</li>
+          <li>¿Cuánto cuesta? — How much is this?</li>
+          <li>La cuenta, por favor — The bill, please</li>
+        </ul>
+      </div>
+      <div class="guide-card">
+        <h3>🔐 Safety Tips</h3>
+        <p>Keep an eye on your bag around tourist sites and bus stations. At the beach, keep valuables close — a slash-proof crossbody bag is a good idea.</p>
+      </div>
+    </section>
+
+    <!-- ================= WEATHER PAGE ================= -->
+    <section class="page" id="page-weather">
+      <div id="wxContainer">
+        <div class="wx-loading">Loading live weather data…</div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <div class="tab-item active" data-page="page-itinerary" onclick="switchPage('page-itinerary', this)">
+      <span class="ic">🗓️</span><span class="lb">Itinerary</span>
+    </div>
+    <div class="tab-item" data-page="page-guide" onclick="switchPage('page-guide', this)">
+      <span class="ic">📖</span><span class="lb">Guide</span>
+    </div>
+    <div class="tab-item" data-page="page-weather" onclick="switchPage('page-weather', this)">
+      <span class="ic">🌤️</span><span class="lb">Weather</span>
+    </div>
+  </nav>
+</div>
+
+<script>
+/* ========================= DATA ========================= */
+const trip = [
+  {
+    date:"Jul 19 (Sun)", label:"Day 1", loc:"Malaga",
+    spots:[
+      { id:"d1s1", time:"07:00", cat:"Transport", name:"Flight to Malaga", desc:"Depart from Taiwan (with connection) to kick off your Spanish summer trip.", tags:[] },
+      { id:"d1s2", time:"15:30", cat:"Transport", name:"Arrive at Malaga Airport", desc:"After clearing customs, take the A Express airport bus or an Uber into the city — about a 20-minute ride.", tags:[], parking:true },
+      { id:"d1s3", time:"16:30", cat:"Hotel", name:"Hotel Check-in", desc:"Drop off your bags and rest up before heading out to explore Malaga's old town.", tags:[] },
+      { id:"d1s4", time:"18:00", cat:"Sight", name:"Malaga Cathedral", desc:"Nicknamed \"La Manquita\" (the one-armed lady) for its unfinished tower, this Renaissance landmark dominates the old town skyline.", tags:["Must Photo"] },
+      { id:"d1s5", time:"19:00", cat:"Sight", name:"Alcazaba Moorish Fortress", desc:"An 11th-century Moorish fortress — climb the stone terraces for views over Malaga's port and the Mediterranean sunset.", tags:["Must Photo"] },
+      { id:"d1s6", time:"20:30", cat:"Food", name:"Seaside Tapas at Muelle Uno", desc:"Stroll the harborfront promenade and enjoy authentic tapas, paella, and a chilled glass of sangria.", tags:["Must Eat"] },
+    ]
+  },
+  {
+    date:"Jul 20 (Mon)", label:"Day 2", loc:"Nerja & Frigiliana",
+    spots:[
+      { id:"d2s1", time:"09:00", cat:"Transport", name:"Bus to Nerja", desc:"Board an ALSA bus from Malaga's bus station — about a 1-hour ride with lovely Costa del Sol views along the way.", tags:[], parking:true },
+      { id:"d2s2", time:"10:30", cat:"Sight", name:"Cuevas de Nerja (Nerja Caves)", desc:"A vast natural limestone cave system home to one of the world's largest natural columns, Guinness-certified.", tags:["Must Photo","Must Do"] },
+      { id:"d2s3", time:"12:30", cat:"Sight", name:"Balcón de Europa", desc:"A stunning clifftop viewpoint jutting into the Mediterranean — Nerja's most iconic landmark and a must-visit.", tags:["Must Photo"] },
+      { id:"d2s4", time:"13:30", cat:"Food", name:"Seaview Lunch in Nerja", desc:"Small restaurants cluster around the viewpoint — enjoy fresh seafood with the Mediterranean as your backdrop.", tags:["Must Eat"] },
+      { id:"d2s5", time:"15:00", cat:"Transport", name:"Bus/Uber to Frigiliana", desc:"About a 15–20 minute ride to one of Spain's most beautiful white villages.", tags:[], parking:true },
+      { id:"d2s6", time:"15:30", cat:"Sight", name:"Wander Frigiliana's White Village", desc:"Winding cobblestone lanes draped in bougainvillea and blue-and-white tiles — often called one of Andalusia's prettiest villages.", tags:["Must Photo"] },
+      { id:"d2s7", time:"16:30", cat:"Shopping", name:"Shop for Local Handmade Ceramics", desc:"Frigiliana is famous for traditional pottery and preserves — its lanes are lined with shops perfect for souvenir hunting.", tags:["Must Buy"] },
+      { id:"d2s8", time:"18:00", cat:"Transport", name:"Back to Nerja", desc:"Take a bus or Uber back to Nerja's central bus station.", tags:[], parking:true },
+      { id:"d2s9", time:"19:00", cat:"Transport", name:"Bus back to Malaga", desc:"Catch the last bus back into Malaga to wrap up a full and memorable day.", tags:[] },
+    ]
+  }
+];
+
+const catIcon = { "Food":"🍴", "Activity":"🎉", "Shopping":"🛍️", "Sight":"📍", "Hotel":"🛏️", "Transport":"🚌" };
+const badgeMap = { "Must Eat":"badge-eat", "Must Buy":"badge-buy", "Must Photo":"badge-photo", "Must Do":"badge-photo" };
+
+let currentDay = 0;
+const photoStore = {}; // in-memory only: { spotId: [dataUrl, ...] }
+
+/* ========================= RENDER: DAY SWITCHER ========================= */
+function renderDaySwitcher(){
+  const el = document.getElementById('daySwitcher');
+  el.innerHTML = trip.map((d,i)=>`
+    <div class="day-pill ${i===currentDay?'active':''}" onclick="selectDay(${i})">
+      <span>${d.label}</span>
+      <span class="d-num">${d.date.split(' (')[0]}</span>
+    </div>
+  `).join('');
+}
+function selectDay(i){
+  currentDay = i;
+  renderDaySwitcher();
+  renderDay();
+}
+
+/* ========================= RENDER: DAY CONTENT ========================= */
+function renderDay(){
+  const d = trip[currentDay];
+  document.getElementById('dayHeadingTitle').textContent = `${d.label} · ${d.date}`;
+  document.getElementById('dayHeadingLoc').textContent = `📍 ${d.loc}`;
+  document.getElementById('spotList').innerHTML = d.spots.map(s=>spotCardHTML(s)).join('');
+}
+
+function spotCardHTML(s){
+  const badges = s.tags.map(t=>`<span class="badge ${badgeMap[t]||''}">${t}</span>`).join('');
+  const mapQuery = encodeURIComponent(s.name + " Spain");
+  const parkingBox = s.parking ? `
+    <div class="info-box">
+      <span class="ii">🅿️⛽</span>
+      <div><b>Parking & Fuel</b>: Parking lots and gas stations are available nearby — worth checking space and fuel levels before driving or transferring.</div>
+    </div>` : '';
+  const photos = (photoStore[s.id]||[]);
+  const photoStrip = photos.length ? `<div class="photo-strip">${photos.map(p=>`<img class="photo-thumb" src="${p}">`).join('')}</div>` : '';
+
+  return `
+  <div class="spot-card" data-spot-id="${s.id}">
+    <div class="spot-top">
+      <span class="tag-cat cat-${s.cat}">${catIcon[s.cat]||''} ${s.cat}</span>
+      <span class="spot-time">${s.time}</span>
+    </div>
+    <div class="spot-name">${s.name}</div>
+    <p class="spot-desc">${s.desc}</p>
+    ${badges ? `<div class="badges">${badges}</div>` : ''}
+    ${parkingBox}
+    <div class="card-actions">
+      <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener">🧭 Directions</a>
+      <label class="btn btn-photo">
+        📷 Photo Log
+        <input type="file" accept="image/*" style="display:none" onchange="handlePhoto(event,'${s.id}')">
+      </label>
+    </div>
+    ${photoStrip}
+  </div>`;
+}
+
+function handlePhoto(evt, spotId){
+  const file = evt.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    if(!photoStore[spotId]) photoStore[spotId] = [];
+    photoStore[spotId].push(e.target.result);
+    renderDay(); // in-memory only, resets on page reload
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ========================= TAB SWITCHING ========================= */
+function switchPage(pageId, el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  if(pageId === 'page-weather' && !window.__wxLoaded){
+    loadWeather();
+  }
+}
+
+/* ========================= SEARCH ========================= */
+function openSearch(){
+  document.getElementById('searchOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('searchInput').focus(), 80);
+  doSearch();
+}
+function closeSearch(){
+  document.getElementById('searchOverlay').classList.remove('open');
+}
+function doSearch(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const resultsEl = document.getElementById('searchResults');
+  let hits = [];
+  trip.forEach((d, dayIdx)=>{
+    d.spots.forEach(s=>{
+      const hay = (s.name + s.desc + s.cat + d.loc + s.tags.join('')).toLowerCase();
+      if(!q || hay.includes(q)){
+        hits.push({dayIdx, spot:s, dayLabel:d.label, loc:d.loc});
+      }
+    });
+  });
+  if(!q){
+    resultsEl.innerHTML = `<div class="search-empty">Type a keyword to quickly find a spot, meal, or activity</div>`;
+    return;
+  }
+  if(hits.length===0){
+    resultsEl.innerHTML = `<div class="search-empty">No matches found for "${escapeHTML(q)}"</div>`;
+    return;
+  }
+  resultsEl.innerHTML = hits.map(h=>`
+    <div class="search-hit" onclick="jumpTo(${h.dayIdx}, '${h.spot.id}')">
+      <span class="tag-cat cat-${h.spot.cat}">${catIcon[h.spot.cat]||''}</span>
+      <div class="search-hit-text">
+        <b>${h.spot.name}</b>
+        <span>${h.dayLabel} · ${h.loc}</span>
+      </div>
+    </div>
+  `).join('');
+}
+function jumpTo(dayIdx, spotId){
+  closeSearch();
+  currentDay = dayIdx;
+  renderDaySwitcher();
+  renderDay();
+  document.querySelectorAll('.tab-item').forEach(t=>t.classList.remove('active'));
+  document.querySelector('[data-page="page-itinerary"]').classList.add('active');
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-itinerary').classList.add('active');
+  setTimeout(()=>{
+    const card = document.querySelector(`[data-spot-id="${spotId}"]`);
+    if(card){
+      card.scrollIntoView({behavior:'smooth', block:'center'});
+      card.style.boxShadow = '0 0 0 3px var(--gold)';
+      setTimeout(()=>card.style.boxShadow='', 1400);
+    }
+  }, 100);
+}
+function escapeHTML(str){
+  return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ========================= WEATHER (Open-Meteo, no API key) ========================= */
+async function loadWeather(){
+  window.__wxLoaded = true;
+  const cities = [
+    { name:"Malaga", lat:36.7213, lon:-4.4214 },
+    { name:"Nerja", lat:36.7573, lon:-3.8756 }
+  ];
+  const container = document.getElementById('wxContainer');
+  try{
+    const results = await Promise.all(cities.map(c =>
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.lat}&longitude=${c.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=5`)
+        .then(r=>r.json())
+    ));
+    container.innerHTML = results.map((r,i)=>renderWx(cities[i].name, r)).join('') +
+      `<div class="wx-note">Data source: Open-Meteo (live updates). Southern Spain's summer sun is intense — remember sunscreen and water.</div>`;
+  }catch(err){
+    container.innerHTML = `<div class="wx-loading">Couldn't load weather data — check your connection and switch tabs to retry.</div>`;
+  }
+}
+function wxDesc(code){
+  if(code===0) return "Clear";
+  if([1,2,3].includes(code)) return "Cloudy";
+  if([45,48].includes(code)) return "Foggy";
+  if([51,53,55,61,63,65,80,81,82].includes(code)) return "Rain";
+  if([95,96,99].includes(code)) return "Thunderstorm";
+  return "Clear";
+}
+function wxIcon(code){
+  if(code===0) return "☀️";
+  if([1,2,3].includes(code)) return "⛅";
+  if([45,48].includes(code)) return "🌫️";
+  if([51,53,55,61,63,65,80,81,82].includes(code)) return "🌧️";
+  if([95,96,99].includes(code)) return "⛈️";
+  return "☀️";
+}
+function renderWx(name, data){
+  const cur = data.current;
+  const daily = data.daily;
+  const days = daily.time.map((t,i)=>{
+    const d = new Date(t);
+    const label = `${d.getMonth()+1}/${d.getDate()}`;
+    return `<div class="wx-day">${label}<b>${Math.round(daily.temperature_2m_max[i])}°</b>${Math.round(daily.temperature_2m_min[i])}°</div>`;
+  }).join('');
+  return `
+  <div class="wx-card">
+    <div class="wx-city">${wxIcon(cur.weather_code)} ${name}<span style="font-size:11px;font-weight:400;opacity:.8;">Live</span></div>
+    <div class="wx-now"><span class="t">${Math.round(cur.temperature_2m)}°</span><span class="wx-desc">${wxDesc(cur.weather_code)}</span></div>
+    <div class="wx-days">${days}</div>
+  </div>`;
+}
+
+/* ========================= INIT ========================= */
+renderDaySwitcher();
+renderDay();
+</script>
+</body>
+</html>
